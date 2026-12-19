@@ -26,6 +26,13 @@ export const config: InvestigationConfig = {
   // GFW vessel types. CARRIER is refrigerated cargo, the type used for transshipment at sea.
   vesselTypes: ["FISHING", "CARGO", "CARRIER"],
 
+  // GFW matches a gap on the average of its two end positions, which can be far from where it began.
+  // So gaps are searched for this many degrees beyond the bbox, then kept only if they began inside it.
+  gapSearchPadDegrees: 15,
+
+  // The map shows loitering of at least this length, by vessels that also went dark.
+  minLoiteringHours: 12,
+
   // "Near the boundary" in the summary means within this distance, on either side.
   nearBoundaryKm: 100,
 

@@ -15,7 +15,7 @@ const BASEMAP = "https://tiles.openfreemap.org/styles/dark";
 // Keep in step with the palette in globals.css.
 const GAP: [number, number, number] = [230, 159, 0];
 const LOITER: [number, number, number] = [86, 180, 233];
-const LINK: [number, number, number, number] = [154, 167, 180, 110];
+const LINK: [number, number, number] = [154, 167, 180];
 const INK: [number, number, number] = [12, 17, 22];
 const WHITE: [number, number, number] = [255, 255, 255];
 
@@ -86,11 +86,17 @@ export default function MapView({ data, bbox, isSample, time, selected, onSelect
     };
   }, [bbox, isSample]);
 
+  const selectedVessel = selected?.properties.vesselId;
+
   const shown = useMemo(() => {
     const started = (f: AnyEvent) => Date.parse(f.properties.start) <= time;
     const gaps = data.gaps.features.filter(started);
     // A line appears only once the later of its two positions is known.
-    const tracks = data.tracks.features.filter((f) => Date.parse(f.properties.end) <= time);
+    // With an event open, only that vessel's lines are drawn.
+    const tracks = data.tracks.features.filter(
+      (f) =>
+        Date.parse(f.properties.end) <= time && (!selectedVessel || f.properties.vesselId === selectedVessel),
+    );
     return {
       gaps,
       stillDark: gaps.filter((f) => !f.properties.end || Date.parse(f.properties.end) > time),
@@ -98,7 +104,7 @@ export default function MapView({ data, bbox, isSample, time, selected, onSelect
       links: tracks.filter((f) => f.properties.kind === "link"),
       darkLegs: tracks.filter((f) => f.properties.kind === "dark"),
     };
-  }, [data, time]);
+  }, [data, time, selectedVessel]);
 
   useEffect(() => {
     if (!view) return;
@@ -120,7 +126,7 @@ export default function MapView({ data, bbox, isSample, time, selected, onSelect
         id: "links",
         data: shown.links,
         getPath: path,
-        getColor: LINK,
+        getColor: [...LINK, selected ? 200 : 35],
         widthUnits: "pixels",
         getWidth: 1,
       }),
@@ -128,7 +134,7 @@ export default function MapView({ data, bbox, isSample, time, selected, onSelect
         id: "dark-legs",
         data: shown.darkLegs,
         getPath: path,
-        getColor: [...GAP, 190],
+        getColor: [...GAP, selected ? 255 : 65],
         widthUnits: "pixels",
         getWidth: 1.5,
         getDashArray: [4, 3],

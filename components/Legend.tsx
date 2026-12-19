@@ -38,6 +38,7 @@ export function Legend() {
           Area boundary
         </Row>
       </ul>
+      <p className="mt-2 text-muted">Select an event to see only its vessel&rsquo;s lines.</p>
     </details>
   );
 }

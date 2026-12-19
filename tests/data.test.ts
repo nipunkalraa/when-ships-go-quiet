@@ -72,6 +72,21 @@ test("gaps GFW marks as not intentional are dropped", () => {
   assert.equal(run([e]).summary.totalGapEvents, 0);
 });
 
+test("loitering: only long events by vessels that went dark are shown, but all are counted", () => {
+  const dark = gap("a", "v1", "AAA", "2025-01-02", "2025-01-03", "24");
+  const loiter = (id: string, vessel: string, totalTimeHours: number): GfwEvent => ({
+    ...gap(id, vessel, "AAA", "2025-01-05", "2025-01-06", null),
+    gap: undefined,
+    loitering: { totalTimeHours },
+  });
+  const loitering = [loiter("long", "v1", 24), loiter("short", "v1", 2), loiter("other", "v2", 24)];
+  const out = build({ config, area, gaps: [dark], loitering, context: [], datasets: [], isSample: false, generatedAt: "" });
+  assert.deepEqual(out.loitering.features.map((f) => f.properties.id), ["long"]);
+  assert.equal(out.summary.totalLoiteringEvents, 3);
+  assert.equal(out.summary.shownLoiteringEvents, 1);
+  assert.equal(out.summary.medianGapHours, 24);
+});
+
 test("tracks: dark legs, links, and no link across a long silence", () => {
   const e = gap("a", "v1", "AAA", "2025-01-02", "2025-01-03", "24");
   const kinds = (when: string) => {

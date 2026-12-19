@@ -110,6 +110,10 @@ export function build(input: BuildInput): Outputs {
     })
     .sort((a, b) => a.properties.start.localeCompare(b.properties.start));
 
+  const darkVessels = new Set(gaps.map((g) => g.properties.vesselId));
+  const loiteringByDark = loitering.filter((f) => darkVessels.has(f.properties.vesselId));
+  const shownLoitering = loiteringByDark.filter((f) => (f.properties.durationHours ?? 0) >= config.minLoiteringHours);
+
   // Outer rings only, so island coastlines are not drawn as if they were the boundary.
   const simplified = polys.map(([outer]) => [
     simplifyRing(outer, 0.005).map(([x, y]) => [round(x, 4), round(y, 4)]),
@@ -127,12 +131,12 @@ export function build(input: BuildInput): Outputs {
       ],
     },
     gaps: { type: "FeatureCollection", features: gaps },
-    loitering: { type: "FeatureCollection", features: loitering },
+    loitering: { type: "FeatureCollection", features: shownLoitering },
     tracks: {
       type: "FeatureCollection",
-      features: buildTracks(gaps, loitering, input.context, config.maxLinkDays),
+      features: buildTracks(gaps, loiteringByDark, input.context, config.maxLinkDays),
     },
-    summary: summarise(input, gaps, loitering),
+    summary: summarise(input, gaps, loitering.length, shownLoitering.length),
   };
 }
 
@@ -205,7 +209,14 @@ function buildTracks(
   return out;
 }
 
-function summarise(input: BuildInput, gaps: GapFeature[], loitering: LoiteringFeature[]): Summary {
+function median(values: number[]): number | null {
+  if (!values.length) return null;
+  const v = [...values].sort((a, b) => a - b);
+  const mid = v.length >> 1;
+  return v.length % 2 ? v[mid] : (v[mid - 1] + v[mid]) / 2;
+}
+
+function summarise(input: BuildInput, gaps: GapFeature[], loiteringFound: number, loiteringShown: number): Summary {
   const { config } = input;
   const from = Date.parse(config.startDate);
   const to = Date.parse(config.endDate);
@@ -248,14 +259,17 @@ function summarise(input: BuildInput, gaps: GapFeature[], loitering: LoiteringFe
     vesselTypes: config.vesselTypes,
     nearBoundaryKm: config.nearBoundaryKm,
     maxLinkDays: config.maxLinkDays,
+    minLoiteringHours: config.minLoiteringHours,
     totalGapEvents: gaps.length,
     totalDarkHours: round(total),
+    medianGapHours: roundOrNull(median(gaps.flatMap((g) => g.properties.durationHours ?? []))),
     darkHoursInWindow: round(inWindow),
     openGaps: gaps.filter((g) => g.properties.end === null).length,
     distinctVessels: new Set(gaps.map((g) => g.properties.vesselId)).size,
     gapsStartingInsideArea: gaps.filter((g) => g.properties.insideArea).length,
     gapsStartingNearBoundary: gaps.filter((g) => g.properties.distanceToBoundaryKm <= config.nearBoundaryKm).length,
-    totalLoiteringEvents: loitering.length,
+    totalLoiteringEvents: loiteringFound,
+    shownLoiteringEvents: loiteringShown,
     byFlag,
   };
 }

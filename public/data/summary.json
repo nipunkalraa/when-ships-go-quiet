@@ -25,14 +25,17 @@
   ],
   "nearBoundaryKm": 100,
   "maxLinkDays": 7,
+  "minLoiteringHours": 12,
   "totalGapEvents": 78,
   "totalDarkHours": 3721.2,
+  "medianGapHours": 43.1,
   "darkHoursInWindow": 3721.1,
   "openGaps": 0,
   "distinctVessels": 24,
   "gapsStartingInsideArea": 19,
   "gapsStartingNearBoundary": 57,
   "totalLoiteringEvents": 64,
+  "shownLoiteringEvents": 46,
   "byFlag": [
     {
       "flag": "XAA",

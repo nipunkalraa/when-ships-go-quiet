@@ -6,10 +6,20 @@ import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import type { FeatureCollection } from "geojson";
 import { config } from "../investigation.config";
+import type { BBox } from "../lib/types";
 import { build, writeOutputs } from "./lib/build";
 import { DATASETS, fetchEvents, type GfwEvent } from "./lib/gfw";
 
 const VESSELS_PER_REQUEST = 50;
+
+function padded([w, s, e, n]: BBox, by: number): BBox {
+  return [Math.max(-180, w - by), Math.max(-90, s - by), Math.min(180, e + by), Math.min(90, n + by)];
+}
+
+function beganInside([w, s, e, n]: BBox, event: GfwEvent): boolean {
+  const { lon, lat } = event.gap?.offPosition ?? event.position;
+  return lon >= w && lon <= e && lat >= s && lat <= n;
+}
 
 async function main() {
   for (const file of [".env.local", ".env"]) if (existsSync(file)) process.loadEnvFile(file);
@@ -25,8 +35,10 @@ async function main() {
   const window = { startDate, endDate, bbox };
 
   console.log(`${config.area.name}, ${startDate} to ${endDate}`);
-  const gaps = await fetchEvents(token, { ...window, vesselTypes, dataset: DATASETS.gaps });
-  console.log(`  ${gaps.events.length} gap events`);
+  const gapSearch = padded(bbox, config.gapSearchPadDegrees);
+  const found = await fetchEvents(token, { ...window, bbox: gapSearch, vesselTypes, dataset: DATASETS.gaps });
+  const gaps = { ...found, events: found.events.filter((e) => beganInside(bbox, e)) };
+  console.log(`  ${gaps.events.length} gap events began in the search area (${found.events.length} in the wider search)`);
   const loitering = await fetchEvents(token, { ...window, vesselTypes, dataset: DATASETS.loitering });
   console.log(`  ${loitering.events.length} loitering events`);
 

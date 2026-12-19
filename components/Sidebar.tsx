@@ -58,8 +58,9 @@ export const Sidebar = memo(function Sidebar({ summary: s, gaps, selectedId, onS
         {topFlags && <p>Top flags by gap events: {topFlags}.</p>}
         <p>
           {formatNumber(s.gapsStartingNearBoundary)} of the gaps began within {s.nearBoundaryKm} km of the boundary, on
-          either side, and {formatNumber(s.gapsStartingInsideArea)} began inside the area. The same search found{" "}
-          {plural(s.totalLoiteringEvents, "loitering event")}.
+          either side, and {formatNumber(s.gapsStartingInsideArea)} began inside the area.
+          {s.medianGapHours !== null &&
+            ` Half lasted longer than ${formatNumber(s.medianGapHours)} hours.`}
         </p>
         {s.byFlag.length > 0 && (
           <table className="w-full text-sm tabular-nums">
@@ -144,13 +145,16 @@ export const Sidebar = memo(function Sidebar({ summary: s, gaps, selectedId, onS
           </Term>
           <Term name="Loitering">
             A single vessel averaging under 2 knots, at least 20 nautical miles from shore on average. It can indicate a
-            meeting at sea with a vessel that is not broadcasting.
+            meeting at sea with a vessel that is not broadcasting. The search found{" "}
+            {plural(s.totalLoiteringEvents, "event")}. The map shows the {formatNumber(s.shownLoiteringEvents)} that
+            lasted at least {s.minLoiteringHours} hours and involved a vessel that also went dark.
           </Term>
           <Term name="Time window">
-            {formatDate(s.startDate)} to {lastDay(s.endDate)}, inclusive, UTC.
+            {formatDate(s.startDate)} to {lastDay(s.endDate)}, inclusive, UTC. Gaps already under way on the first day
+            are included.
           </Term>
           <Term name="Search area">
-            Bounding box {lat(south)} to {lat(north)}, {lon(west)} to {lon(east)}. Vessel types:{" "}
+            Gaps that began, and loitering centred, inside the bounding box {lat(south)} to {lat(north)}, {lon(west)} to {lon(east)}. Vessel types:{" "}
             {s.vesselTypes.map((t) => t.toLowerCase()).join(", ")}.
           </Term>
           <Term name="Boundary">
@@ -187,6 +191,10 @@ export const Sidebar = memo(function Sidebar({ summary: s, gaps, selectedId, onS
           <li>
             Names, MMSIs and flags are broadcast by the vessels themselves and can be wrong, shared or spoofed. A vessel
             that changes identity may be counted more than once.
+          </li>
+          <li>
+            Loitering can be ordinary fishing. Squid boats, for example, drift while they work, and large squid fleets
+            operate in this part of the Pacific.
           </li>
           <li>Vessels that never broadcast AIS do not appear at all.</li>
           <li>Any vessel named here should be checked against independent evidence and given a chance to respond.</li>

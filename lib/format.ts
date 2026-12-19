@@ -26,8 +26,8 @@ export function formatLatLon([lon, lat]: [number, number]): string {
 // Flags common in distant-water fleets and shipping registries. Anything else shows its ISO code.
 const FLAGS: Record<string, string> = {
   ARG: "Argentina", BHS: "Bahamas", BLZ: "Belize", BRA: "Brazil", CHL: "Chile", CHN: "China", CMR: "Cameroon",
-  COL: "Colombia", CRI: "Costa Rica", CYP: "Cyprus", DNK: "Denmark", ECU: "Ecuador", ESP: "Spain", FRA: "France",
-  GBR: "United Kingdom", GRC: "Greece", HKG: "Hong Kong", IDN: "Indonesia", JPN: "Japan", KOR: "South Korea",
+  COK: "Cook Islands", COL: "Colombia", CRI: "Costa Rica", CYP: "Cyprus", DNK: "Denmark", ECU: "Ecuador", ESP: "Spain", FRA: "France",
+  GBR: "United Kingdom", GRC: "Greece", GTM: "Guatemala", HKG: "Hong Kong", IDN: "Indonesia", JPN: "Japan", KOR: "South Korea",
   LBR: "Liberia", MEX: "Mexico", MHL: "Marshall Islands", MLT: "Malta", NIC: "Nicaragua", NLD: "Netherlands",
   NOR: "Norway", PAN: "Panama", PER: "Peru", PHL: "Philippines", PRT: "Portugal", RUS: "Russia", SGP: "Singapore",
   SLV: "El Salvador", TWN: "Taiwan", USA: "United States", VEN: "Venezuela", VUT: "Vanuatu",

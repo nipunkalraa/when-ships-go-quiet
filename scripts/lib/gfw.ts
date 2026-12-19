@@ -61,6 +61,7 @@ export interface EventQuery {
 interface Page {
   entries: GfwEvent[];
   nextOffset?: number | null;
+  metadata?: { datasets?: string[] };
 }
 
 class FatalError extends Error {}
@@ -82,7 +83,7 @@ async function postPage(token: string, body: object, offset: number) {
         body: JSON.stringify(body),
         signal: AbortSignal.timeout(120_000),
       });
-      if (res.ok) return { page: (await res.json()) as Page, version: res.headers.get("x-datasets") };
+      if (res.ok) return (await res.json()) as Page;
 
       const detail = (await res.text()).slice(0, 500);
       if (res.status === 401) throw new FatalError(`GFW rejected the token (401). Check GFW_TOKEN. ${detail}`);
@@ -115,10 +116,10 @@ export async function fetchEvents(token: string, q: EventQuery) {
   let version = q.dataset;
   let offset: number | null = 0;
   while (offset !== null) {
-    const result = await postPage(token, body, offset);
-    version = result.version ?? version;
-    for (const e of result.page.entries) events.set(e.id, e);
-    const next: number | null = result.page.nextOffset ?? null;
+    const page = await postPage(token, body, offset);
+    version = page.metadata?.datasets?.[0] ?? version;
+    for (const e of page.entries) events.set(e.id, e);
+    const next: number | null = page.nextOffset ?? null;
     if (next !== null && next <= offset) throw new Error(`GFW pagination did not advance past ${offset}`);
     offset = next;
   }

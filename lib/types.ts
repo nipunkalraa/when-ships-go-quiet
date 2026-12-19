@@ -11,6 +11,8 @@ export interface InvestigationConfig {
   areaGeoJsonPath: string;
   area: { name: string; longName: string; sourceName: string; sourceUrl: string };
   vesselTypes: string[];
+  gapSearchPadDegrees: number;
+  minLoiteringHours: number;
   nearBoundaryKm: number;
   maxLinkDays: number;
 }
@@ -85,9 +87,11 @@ export interface Summary {
   vesselTypes: string[];
   nearBoundaryKm: number;
   maxLinkDays: number;
+  minLoiteringHours: number;
   totalGapEvents: number;
   /** Full duration of every closed gap, including hours outside the window */
   totalDarkHours: number;
+  medianGapHours: number | null;
   /** Only the hours that fall inside the window */
   darkHoursInWindow: number;
   /** Gaps with no recorded end; they add nothing to either hours figure */
@@ -96,6 +100,9 @@ export interface Summary {
   distinctVessels: number;
   gapsStartingInsideArea: number;
   gapsStartingNearBoundary: number;
+  /** Every loitering event found, by any vessel of the chosen types */
   totalLoiteringEvents: number;
+  /** Those on the map: long enough, and by a vessel with a gap */
+  shownLoiteringEvents: number;
   byFlag: FlagBreakdown[];
 }

@@ -34,6 +34,8 @@ Edit [`investigation.config.ts`](investigation.config.ts), then run `npm run fet
 | `areaGeoJsonPath` | Boundary file, Polygon or MultiPolygon in WGS84. |
 | `area` | Name and source shown on the page. |
 | `vesselTypes` | GFW vessel types to include. |
+| `gapSearchPadDegrees` | How far beyond the box to look for gaps that began inside it. |
+| `minLoiteringHours` | Shortest loitering event shown on the map. |
 
 To download another EEZ from [Marine Regions](https://www.marineregions.org), replace `8403` with its MRGID:
 
@@ -56,6 +58,8 @@ The build is a plain static export. No server or environment variable is needed,
 `scripts/fetch.ts` queries the [GFW Events API v3](https://globalfishingwatch.org/our-apis/documentation/docs/v3/events/get-all-events) for gap and loitering events in the bounding box and date range.
 
 - **Gaps.** GFW's gap dataset holds only silences it models as likely deliberate: at least 12 hours long, starting at least 50 nautical miles from shore, in an area with good satellite reception, after a run of regular signals. See [GFW's data caveats](https://globalfishingwatch.org/our-apis/documentation/docs/v3/general-api-doc/data-caveats).
+- **Search.** GFW matches a gap on the average of its two end positions. The script searches 15 degrees beyond the bounding box, then keeps gaps whose last signal was inside it.
+- **Loitering.** The map shows events of at least 12 hours by vessels that also had a gap. `summary.json` counts every event found.
 - **Dark hours.** The sum of the full duration of each gap that has ended. `summary.json` also gives the hours that fall inside the time window.
 - **Position.** A gap is placed at the vessel's last signal before it. Whether it is inside the area, and how far it is from the outer boundary, are measured from there using the full-detail polygon.
 - **Lines are not tracks.** GFW's public API has no vessel track endpoint. The lines join the known positions of each vessel's events (gaps, loitering, fishing, encounters, port visits) when they are no more than 7 days apart.
@@ -65,6 +69,7 @@ The build is a plain static export. No server or environment variable is needed,
 - **Coastal areas are mostly invisible.** Gaps starting within 50 nautical miles of shore are excluded at source. The Galápagos Marine Reserve lies largely inside that distance, which is why this project uses the EEZ boundary.
 - A gap is not proof of intent, and neither a gap nor loitering is proof of illegal activity.
 - Names, MMSIs and flags are self-reported and can be wrong or spoofed. A vessel that changes identity can be counted more than once.
+- Loitering can be ordinary fishing: squid boats drift while they work.
 - Vessels that never broadcast AIS do not appear.
 
 Before publishing anything about a named vessel, corroborate it independently and offer a right of reply.
