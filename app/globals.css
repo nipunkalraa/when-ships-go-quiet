@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+/* Colour-blind-safe pair from the Okabe-Ito palette. Keep in step with MapView. */
+@theme {
+  --color-ink: #0c1116;
+  --color-panel: #131a21;
+  --color-line: #2b3641;
+  --color-body: #d5dce3;
+  --color-muted: #9aa7b4;
+  --color-gap: #e69f00;
+  --color-loiter: #56b4e9;
+  --font-serif: Georgia, "Times New Roman", serif;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--color-ink);
+  color: var(--color-body);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-loiter);
+  outline-offset: 2px;
+}
+
+/* Above the deck.gl canvas, which sits in MapLibre's control layer (z-index 2). */
+.maplibregl-popup {
+  z-index: 3;
+}
+.maplibregl-popup-content {
+  background: var(--color-panel);
+  border: 1px solid var(--color-line);
+  border-radius: 4px;
+  padding: 14px 16px;
+  color: var(--color-body);
+  font-family: var(--font-sans);
+}
+.maplibregl-popup-close-button {
+  color: var(--color-body);
+  font-size: 20px;
+  width: 32px;
+  height: 32px;
+}
+.maplibregl-popup-anchor-bottom .maplibregl-popup-tip {
+  border-top-color: var(--color-line);
+}
+.maplibregl-popup-anchor-top .maplibregl-popup-tip {
+  border-bottom-color: var(--color-line);
+}
+.maplibregl-popup-anchor-left .maplibregl-popup-tip {
+  border-right-color: var(--color-line);
+}
+.maplibregl-popup-anchor-right .maplibregl-popup-tip {
+  border-left-color: var(--color-line);
+}

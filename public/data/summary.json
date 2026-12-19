@@ -1,0 +1,62 @@
+{
+  "isSample": true,
+  "generatedAt": "2025-10-01T00:00:00.000Z",
+  "datasets": [
+    "synthetic sample"
+  ],
+  "bbox": [
+    -98,
+    -7.5,
+    -84,
+    7.5
+  ],
+  "startDate": "2025-06-01",
+  "endDate": "2025-10-01",
+  "area": {
+    "name": "Galápagos EEZ",
+    "longName": "Ecuadorian Exclusive Economic Zone (Galápagos)",
+    "sourceName": "Flanders Marine Institute (VLIZ), Marine Regions, MRGID 8403, CC BY 4.0",
+    "sourceUrl": "https://www.marineregions.org/eezdetails.php?mrgid=8403"
+  },
+  "vesselTypes": [
+    "FISHING",
+    "CARGO",
+    "CARRIER"
+  ],
+  "nearBoundaryKm": 100,
+  "maxLinkDays": 7,
+  "totalGapEvents": 78,
+  "totalDarkHours": 3721.2,
+  "darkHoursInWindow": 3721.1,
+  "openGaps": 0,
+  "distinctVessels": 24,
+  "gapsStartingInsideArea": 19,
+  "gapsStartingNearBoundary": 57,
+  "totalLoiteringEvents": 64,
+  "byFlag": [
+    {
+      "flag": "XAA",
+      "gapEvents": 41,
+      "darkHours": 1891.8,
+      "vessels": 13
+    },
+    {
+      "flag": "XAB",
+      "gapEvents": 27,
+      "darkHours": 1372.7,
+      "vessels": 7
+    },
+    {
+      "flag": "XAD",
+      "gapEvents": 5,
+      "darkHours": 312.4,
+      "vessels": 2
+    },
+    {
+      "flag": "XAC",
+      "gapEvents": 5,
+      "darkHours": 144.3,
+      "vessels": 2
+    }
+  ]
+}
