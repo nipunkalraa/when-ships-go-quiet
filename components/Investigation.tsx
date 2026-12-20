@@ -106,8 +106,11 @@ export function Investigation({ summary }: { summary: Summary }) {
       )}
       <header className="border-b border-line px-5 py-4">
         <h1 className="font-serif text-2xl leading-tight text-white lg:text-3xl">
-          Going Dark <span className="text-muted">— vessels that switch off AIS near the {summary.area.name}</span>
+          {summary.title}
         </h1>
+        <p className="mt-1 text-muted">
+          Fishing and cargo vessels that stop broadcasting their position near the {summary.area.name}
+        </p>
       </header>
 
       <main className="flex flex-1 flex-col lg:min-h-0 lg:flex-row-reverse">
@@ -122,6 +125,7 @@ export function Investigation({ summary }: { summary: Summary }) {
                 data={data}
                 bbox={summary.bbox}
                 isSample={summary.isSample}
+                nearBoundaryKm={summary.nearBoundaryKm}
                 time={time}
                 selected={visibleSelection}
                 onSelect={setSelectedId}

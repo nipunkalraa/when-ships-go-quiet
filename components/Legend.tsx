@@ -24,18 +24,18 @@ export function Legend() {
     >
       <summary className="cursor-pointer font-semibold text-white">Legend</summary>
       <ul className="mt-2 space-y-1.5">
-        <Row swatch={<circle cx="12" cy="7" r="5" className="fill-gap" />}>AIS gap starts (pulses while dark)</Row>
+        <Row swatch={<circle cx="12" cy="7" r="5" className="fill-gap" />}>Went quiet here (pulses while silent)</Row>
         <Row swatch={<circle cx="12" cy="7" r="4.5" strokeWidth="2" className="fill-none stroke-loiter" />}>
-          Loitering
+          Loitering (drifting far from shore)
         </Row>
         <Row
           swatch={<line x1="1" x2="23" y1="7" y2="7" strokeWidth="2" strokeDasharray="4 3" className="stroke-gap" />}
         >
-          Unseen: last to next signal
+          Last signal to next signal
         </Row>
-        <Row swatch={<line x1="1" x2="23" y1="7" y2="7" className="stroke-muted" />}>Inferred path between events</Row>
+        <Row swatch={<line x1="1" x2="23" y1="7" y2="7" className="stroke-muted" />}>Likely path between events</Row>
         <Row swatch={<line x1="1" x2="23" y1="7" y2="7" strokeWidth="2" className="stroke-white" />}>
-          Area boundary
+          Boundary
         </Row>
       </ul>
       <p className="mt-2 text-muted">Select an event to see only its vessel&rsquo;s lines.</p>

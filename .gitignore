@@ -5,5 +5,8 @@ public/maplibre-gl-worker.mjs
 .vercel/
 *.tsbuildinfo
 next-env.d.ts
+# Written by next dev
+AGENTS.md
+CLAUDE.md
 .env*
 !.env.example

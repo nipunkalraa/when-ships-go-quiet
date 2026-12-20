@@ -248,7 +248,10 @@ function summarise(input: BuildInput, gaps: GapFeature[], loiteringFound: number
     }))
     .sort((a, b) => b.gapEvents - a.gapEvents || b.darkHours - a.darkHours || a.flag.localeCompare(b.flag));
 
+  const near = gaps.filter((g) => g.properties.distanceToBoundaryKm <= config.nearBoundaryKm);
+
   return {
+    title: config.title,
     isSample: input.isSample,
     generatedAt: input.generatedAt,
     datasets: input.datasets,
@@ -267,7 +270,8 @@ function summarise(input: BuildInput, gaps: GapFeature[], loiteringFound: number
     openGaps: gaps.filter((g) => g.properties.end === null).length,
     distinctVessels: new Set(gaps.map((g) => g.properties.vesselId)).size,
     gapsStartingInsideArea: gaps.filter((g) => g.properties.insideArea).length,
-    gapsStartingNearBoundary: gaps.filter((g) => g.properties.distanceToBoundaryKm <= config.nearBoundaryKm).length,
+    gapsStartingNearBoundary: near.length,
+    gapsStartingJustOutside: near.filter((g) => !g.properties.insideArea).length,
     totalLoiteringEvents: loiteringFound,
     shownLoiteringEvents: loiteringShown,
     byFlag,

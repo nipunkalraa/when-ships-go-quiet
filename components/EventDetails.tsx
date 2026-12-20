@@ -1,4 +1,5 @@
 import { flagName, formatDateTime, formatLatLon, formatNumber } from "@/lib/format";
+import { eventMeaning } from "@/lib/meaning";
 import type { GapFeature, GapProps, LoiteringFeature, LoiteringProps } from "@/lib/types";
 
 const MISSING = "Not recorded";
@@ -25,7 +26,12 @@ const loiteringRows = (p: LoiteringProps, at: [number, number]): Row[] => [
   ["Location", formatLatLon(at)],
 ];
 
-export function EventDetails({ event }: { event: GapFeature | LoiteringFeature }) {
+interface Props {
+  event: GapFeature | LoiteringFeature;
+  nearBoundaryKm: number;
+}
+
+export function EventDetails({ event, nearBoundaryKm }: Props) {
   const p = event.properties;
   const isGap = "offPosition" in p;
   const rows: Row[] = [
@@ -40,6 +46,7 @@ export function EventDetails({ event }: { event: GapFeature | LoiteringFeature }
     <div className="text-[13px] leading-snug">
       <p className={`font-semibold ${isGap ? "text-gap" : "text-loiter"}`}>{isGap ? "AIS gap" : "Loitering"}</p>
       <h3 className="mb-2 pr-5 font-serif text-lg lining-nums text-white">{p.vesselName ?? "Name not recorded"}</h3>
+      <p className="mb-3 text-white">{eventMeaning(p, nearBoundaryKm)}</p>
       <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1">
         {rows.map(([label, value]) => (
           <div key={label} className="contents">

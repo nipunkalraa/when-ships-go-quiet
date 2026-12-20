@@ -32,12 +32,13 @@ interface Props {
   data: MapData;
   bbox: BBox;
   isSample: boolean;
+  nearBoundaryKm: number;
   time: number;
   selected: AnyEvent | null;
   onSelect: (id: string | null) => void;
 }
 
-export default function MapView({ data, bbox, isSample, time, selected, onSelect }: Props) {
+export default function MapView({ data, bbox, isSample, nearBoundaryKm, time, selected, onSelect }: Props) {
   const container = useRef<HTMLDivElement>(null);
   const [view, setView] = useState<{ map: MapLibre; overlay: MapboxOverlay } | null>(null);
   const [popupNode] = useState(() => document.createElement("div"));
@@ -230,7 +231,7 @@ export default function MapView({ data, bbox, isSample, time, selected, onSelect
   return (
     <>
       <div ref={container} role="region" aria-label="Map of events" className="absolute! inset-0" />
-      {selected && createPortal(<EventDetails event={selected} />, popupNode)}
+      {selected && createPortal(<EventDetails event={selected} nearBoundaryKm={nearBoundaryKm} />, popupNode)}
     </>
   );
 }

@@ -5,6 +5,8 @@ import type { InvestigationConfig } from "./lib/types";
  * After changing it, run `npm run fetch` to rebuild public/data.
  */
 export const config: InvestigationConfig = {
+  title: "When Ships Go Quiet",
+
   // [west, south, east, north] in degrees. Galápagos EEZ plus roughly 2 degrees on each side,
   // so that activity just outside the line is captured too.
   bbox: [-98, -7.5, -84, 7.5],

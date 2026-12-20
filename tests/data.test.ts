@@ -3,6 +3,7 @@ import { test } from "node:test";
 import type { FeatureCollection } from "geojson";
 import { config as base } from "../investigation.config";
 import { distanceToBoundaryKm, haversineKm, isInside, simplifyRing, toPolygons } from "../lib/geo";
+import { eventMeaning } from "../lib/meaning";
 import { build } from "../scripts/lib/build";
 import type { GfwEvent } from "../scripts/lib/gfw";
 
@@ -64,6 +65,17 @@ test("summary: totals, window clipping, open gaps and flags", () => {
     { flag: "AAA", gapEvents: 2, darkHours: 96, vessels: 1 },
     { flag: "UNKNOWN", gapEvents: 1, darkHours: 0, vessels: 1 },
   ]);
+});
+
+test("each event gets the meaning that fits where and how long it was", () => {
+  const { gaps } = run([gap("a", "v1", "AAA", "2025-01-02", "2025-01-03", "24")]);
+  const p = gaps.features[0].properties;
+  const outside = { ...p, insideArea: false };
+  assert.match(eventMeaning(p, 100), /^Went quiet inside the boundary and stayed silent for 24 hours/);
+  assert.match(eventMeaning({ ...outside, distanceToBoundaryKm: 40 }, 100), /40 km outside.*crossed the line/);
+  assert.match(eventMeaning({ ...outside, distanceToBoundaryKm: 400 }, 100), /lower priority/);
+  assert.match(eventMeaning({ ...p, durationHours: 800 }, 100), /^Silent for 33 days.*port records/);
+  assert.match(eventMeaning({ ...p, end: null, durationHours: null }, 100), /not been heard from since/);
 });
 
 test("gaps GFW marks as not intentional are dropped", () => {

@@ -1,4 +1,6 @@
-# Going Dark: vessels that switch off AIS near the Galápagos EEZ
+# When Ships Go Quiet
+
+Fishing and cargo vessels that stop broadcasting their position near the Galápagos EEZ.
 
 A visual investigation of where fishing and cargo vessels appear to disable their AIS transponders, and where they loiter, around a maritime boundary. Data comes from [Global Fishing Watch](https://globalfishingwatch.org) (GFW).
 
@@ -29,6 +31,7 @@ Edit [`investigation.config.ts`](investigation.config.ts), then run `npm run fet
 
 | Setting | Meaning |
 | --- | --- |
+| `title` | Name of the investigation, shown at the top of the page. |
 | `bbox` | Search area: `[west, south, east, north]` in degrees. It must not cross the antimeridian. |
 | `startDate`, `endDate` | UTC dates. The end date is exclusive. |
 | `areaGeoJsonPath` | Boundary file, Polygon or MultiPolygon in WGS84. |
@@ -52,6 +55,26 @@ The build is a plain static export. No server or environment variable is needed,
 **Vercel:** push the repo to GitHub, import it at https://vercel.com/new and accept the detected Next.js settings.
 
 **GitHub Pages:** set *Settings > Pages > Source* to "GitHub Actions", then run the "Deploy to GitHub Pages" workflow from the Actions tab.
+
+## How it fits together
+
+```
+Global Fishing Watch API          Marine Regions boundary
+          \                          /
+           scripts/fetch.ts (run by hand, needs the token)
+                       |
+              scripts/lib/build.ts (clean, measure, summarise)
+                       |
+              public/data/*.geojson + summary.json (committed)
+                       |
+              next build (static export to out/)
+                       |
+              Vercel or GitHub Pages (plain files)
+                       |
+              Browser: MapLibre basemap + deck.gl event layers
+```
+
+All the analysis happens before the build. The site has no server, database or secret, and every figure on the page can be traced to a committed file.
 
 ## Method
 

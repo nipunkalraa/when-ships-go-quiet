@@ -3,6 +3,7 @@ import type { Feature, FeatureCollection, LineString, MultiPolygon, Point, Polyg
 export type BBox = [west: number, south: number, east: number, north: number];
 
 export interface InvestigationConfig {
+  title: string;
   bbox: BBox;
   /** Inclusive UTC date, YYYY-MM-DD */
   startDate: string;
@@ -75,6 +76,7 @@ export interface FlagBreakdown {
 }
 
 export interface Summary {
+  title: string;
   /** true = synthetic demonstration data. The UI shows a permanent warning. */
   isSample: boolean;
   generatedAt: string;
@@ -99,7 +101,10 @@ export interface Summary {
   /** Vessels with at least one gap event */
   distinctVessels: number;
   gapsStartingInsideArea: number;
+  /** Within nearBoundaryKm, on either side */
   gapsStartingNearBoundary: number;
+  /** Within nearBoundaryKm, outside only */
+  gapsStartingJustOutside: number;
   /** Every loitering event found, by any vessel of the chosen types */
   totalLoiteringEvents: number;
   /** Those on the map: long enough, and by a vessel with a gap */

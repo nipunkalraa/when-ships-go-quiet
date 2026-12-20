@@ -5,8 +5,8 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: `Going Dark: vessels that switch off AIS near the ${config.area.name}`,
-  description: "A visual investigation of apparent AIS disabling and loitering by fishing and cargo vessels.",
+  title: `${config.title}: ships that stop broadcasting near the ${config.area.name}`,
+  description: "A visual investigation of fishing and cargo vessels that drop out of sight at sea.",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

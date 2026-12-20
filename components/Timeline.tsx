@@ -42,7 +42,7 @@ export function Timeline({ min, max, time, playing, disabled, gaps, onScrub, onT
         <div className="flex flex-wrap items-baseline justify-between gap-x-4 text-sm tabular-nums">
           <span className="font-semibold text-white">{date}</span>
           <span className="text-muted">
-            {plural(started, "gap")} so far, {dark} dark now
+            {plural(started, "gap")} so far, {dark} silent now
           </span>
         </div>
         <input

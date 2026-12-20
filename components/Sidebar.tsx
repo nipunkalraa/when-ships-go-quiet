@@ -1,6 +1,7 @@
 import { memo, useMemo, type ReactNode } from "react";
 import { flagName, formatDate, formatNumber, lastDay, plural } from "@/lib/format";
 import type { GapCollection, Summary } from "@/lib/types";
+import { ExecutiveSummary } from "./ExecutiveSummary";
 
 const TOP_FLAGS = 5;
 const LISTED_GAPS = 50;
@@ -50,17 +51,21 @@ export const Sidebar = memo(function Sidebar({ summary: s, gaps, selectedId, onS
 
   return (
     <aside className="border-line lg:w-[400px] lg:shrink-0 lg:overflow-y-auto lg:border-r">
-      <Block title="Headline">
+      <Block title="Executive summary">
+        <ExecutiveSummary summary={s} />
+      </Block>
+
+      <Block title="The numbers">
         <p className="font-serif text-[22px] lining-nums leading-snug text-white">
           <span className="text-gap">{plural(s.totalGapEvents, "AIS gap event")}</span>,{" "}
           {plural(Math.round(s.totalDarkHours), "dark hour")}, {plural(s.distinctVessels, "vessel")}.
         </p>
-        {topFlags && <p>Top flags by gap events: {topFlags}.</p>}
+        {topFlags && <p>Most gaps by flag: {topFlags}.</p>}
         <p>
           {formatNumber(s.gapsStartingNearBoundary)} of the gaps began within {s.nearBoundaryKm} km of the boundary, on
-          either side, and {formatNumber(s.gapsStartingInsideArea)} began inside the area.
+          either side.
           {s.medianGapHours !== null &&
-            ` Half lasted longer than ${formatNumber(s.medianGapHours)} hours.`}
+            ` Half of all gaps lasted longer than ${formatNumber(s.medianGapHours)} hours.`}
         </p>
         {s.byFlag.length > 0 && (
           <table className="w-full text-sm tabular-nums">
