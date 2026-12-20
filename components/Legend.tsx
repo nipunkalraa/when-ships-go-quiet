@@ -33,7 +33,7 @@ export function Legend() {
         >
           Last signal to next signal
         </Row>
-        <Row swatch={<line x1="1" x2="23" y1="7" y2="7" className="stroke-muted" />}>Likely path between events</Row>
+        <Row swatch={<line x1="1" x2="23" y1="7" y2="7" className="stroke-muted" />}>Straight line between events</Row>
         <Row swatch={<line x1="1" x2="23" y1="7" y2="7" strokeWidth="2" className="stroke-white" />}>
           Boundary
         </Row>
