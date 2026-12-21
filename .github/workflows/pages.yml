@@ -1,7 +1,13 @@
-# Optional: publish to GitHub Pages. Set Settings > Pages > Source to "GitHub Actions",
-# then run this from the Actions tab. No GFW token is needed; it ships the committed data.
+# Publishes to GitHub Pages on every push to main (or run it by hand from the Actions tab).
+# Set Settings > Pages > Source to "GitHub Actions". No GFW token is needed; it ships the committed data.
 name: Deploy to GitHub Pages
-on: workflow_dispatch
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+concurrency:
+  group: pages
+  cancel-in-progress: true
 permissions:
   contents: read
   pages: write

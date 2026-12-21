@@ -1,9 +1,13 @@
 {
   "title": "When Ships Go Quiet",
-  "isSample": true,
-  "generatedAt": "2025-10-01T00:00:00.000Z",
+  "isSample": false,
+  "generatedAt": "2026-12-20T15:56:49.058Z",
   "datasets": [
-    "synthetic sample"
+    "public-global-gaps-events:v5.0",
+    "public-global-loitering-events:v5.0",
+    "public-global-fishing-events:v5.0",
+    "public-global-encounters-events:v5.0",
+    "public-global-port-visits-events:v5.0"
   ],
   "bbox": [
     -98,
@@ -27,41 +31,101 @@
   "nearBoundaryKm": 100,
   "maxLinkDays": 7,
   "minLoiteringHours": 12,
-  "totalGapEvents": 78,
-  "totalDarkHours": 3721.2,
-  "medianGapHours": 43.1,
-  "darkHoursInWindow": 3721.1,
+  "totalGapEvents": 380,
+  "totalDarkHours": 141977.3,
+  "medianGapHours": 188.2,
+  "darkHoursInWindow": 117524.5,
   "openGaps": 0,
-  "distinctVessels": 24,
-  "gapsStartingInsideArea": 19,
-  "gapsStartingNearBoundary": 57,
-  "gapsStartingJustOutside": 40,
-  "totalLoiteringEvents": 64,
-  "shownLoiteringEvents": 46,
+  "distinctVessels": 170,
+  "gapsStartingInsideArea": 175,
+  "gapsStartingNearBoundary": 156,
+  "gapsStartingJustOutside": 84,
+  "totalLoiteringEvents": 22861,
+  "shownLoiteringEvents": 689,
   "byFlag": [
     {
-      "flag": "XAA",
-      "gapEvents": 41,
-      "darkHours": 1891.8,
-      "vessels": 13
+      "flag": "ECU",
+      "gapEvents": 175,
+      "darkHours": 68953.3,
+      "vessels": 69
     },
     {
-      "flag": "XAB",
-      "gapEvents": 27,
-      "darkHours": 1372.7,
-      "vessels": 7
+      "flag": "PAN",
+      "gapEvents": 67,
+      "darkHours": 27532.4,
+      "vessels": 20
     },
     {
-      "flag": "XAD",
+      "flag": "CHN",
+      "gapEvents": 55,
+      "darkHours": 1527.7,
+      "vessels": 34
+    },
+    {
+      "flag": "UNKNOWN",
+      "gapEvents": 30,
+      "darkHours": 4630.1,
+      "vessels": 18
+    },
+    {
+      "flag": "ESP",
+      "gapEvents": 12,
+      "darkHours": 13238.5,
+      "vessels": 10
+    },
+    {
+      "flag": "USA",
+      "gapEvents": 9,
+      "darkHours": 7053.9,
+      "vessels": 4
+    },
+    {
+      "flag": "VEN",
+      "gapEvents": 9,
+      "darkHours": 4061.2,
+      "vessels": 3
+    },
+    {
+      "flag": "GBR",
+      "gapEvents": 6,
+      "darkHours": 2121,
+      "vessels": 1
+    },
+    {
+      "flag": "COL",
       "gapEvents": 5,
-      "darkHours": 312.4,
+      "darkHours": 3527.8,
+      "vessels": 4
+    },
+    {
+      "flag": "NIC",
+      "gapEvents": 4,
+      "darkHours": 3698,
       "vessels": 2
     },
     {
-      "flag": "XAC",
-      "gapEvents": 5,
-      "darkHours": 144.3,
+      "flag": "COK",
+      "gapEvents": 4,
+      "darkHours": 2382.8,
+      "vessels": 1
+    },
+    {
+      "flag": "SLV",
+      "gapEvents": 2,
+      "darkHours": 1840.9,
       "vessels": 2
+    },
+    {
+      "flag": "GTM",
+      "gapEvents": 1,
+      "darkHours": 1070.5,
+      "vessels": 1
+    },
+    {
+      "flag": "MEX",
+      "gapEvents": 1,
+      "darkHours": 339.2,
+      "vessels": 1
     }
   ]
 }
